@@ -314,4 +314,399 @@
   .region-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.7) 100%); }
   .region-card > * { position: relative; z-index: 1; }
   .region-name { font-size: 14px; font-weight: 800; color: var(--white); }
-  .region-count { font-size: 10px; color: rgba(255,255,255,0.8
+  .region-count { font-size: 10px; color: rgba(255,255,255,0.85); margin-top: 4px; }
+  @media (max-width: 768px) { .region-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; } }
+
+  .hot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .hot-card { background: var(--white); border-radius: 16px; border: 1px solid var(--gray-100); overflow: hidden; cursor: pointer; }
+  .hot-image { aspect-ratio: 4/3; position: relative; background-size: cover; background-position: center; }
+  .hot-rank-badge { position: absolute; top: 10px; left: 10px; background: var(--red); color: var(--white); font-size: 10px; padding: 4px 10px; border-radius: 8px; font-weight: 800; z-index: 2; }
+  .hot-cert-badge { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,0.95); color: var(--green); font-size: 10px; padding: 4px 10px; border-radius: 8px; font-weight: 800; z-index: 2; }
+  .hot-photo-count { position: absolute; bottom: 10px; right: 10px; color: var(--white); font-size: 11px; font-weight: 600; z-index: 2; }
+  .hot-info { padding: 14px; }
+  .hot-name { font-size: 15px; font-weight: 800; color: var(--black); margin-bottom: 4px; }
+  .hot-meta { font-size: 12px; color: var(--gray-500); margin-bottom: 10px; }
+  .hot-stats { display: flex; gap: 6px; align-items: center; }
+  .hot-rating { background: var(--red-light); color: var(--red-dark); font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 700; }
+  .hot-natural { font-size: 11px; color: var(--green); font-weight: 700; }
+  @media (max-width: 768px) { .hot-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+  .map-section { padding: 24px; max-width: 1200px; margin: 0 auto; }
+  .legend { background: var(--white); border: 1px solid var(--gray-100); border-radius: 16px 16px 0 0; padding: 16px 20px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; border-bottom: none; }
+  .legend-title { font-size: 12px; color: var(--black); font-weight: 800; }
+  .legend-item { display: flex; align-items: center; gap: 7px; }
+  .legend-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--white); box-shadow: 0 0 0 1px currentColor; }
+  .legend-text { font-size: 11px; color: var(--gray-700); font-weight: 500; }
+  #kakao-map { width: 100%; height: 480px; border-radius: 0 0 16px 16px; overflow: hidden; border: 1px solid var(--gray-100); border-top: none; }
+  .map-search-info { margin-top: 12px; padding: 12px 16px; background: var(--gray-50); border-radius: 12px; font-size: 12px; color: var(--gray-700); text-align: center; font-weight: 500; }
+  .map-search-info.success { background: var(--green-light); color: var(--green); font-weight: 700; }
+  .map-search-info.error { background: var(--red-light); color: var(--red-dark); }
+
+  .infowindow-content { padding: 14px 16px; min-width: 240px; max-width: 280px; }
+  .infowindow-rank { display: inline-block; background: var(--red); color: var(--white); font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; }
+  .infowindow-rank.gold { background: #D4A017; }
+  .infowindow-rank.silver { background: #A8A8A8; }
+  .infowindow-rank.bronze { background: #B87333; }
+  .infowindow-rank.normal { background: var(--gray-700); }
+  .infowindow-name { font-size: 16px; font-weight: 800; color: var(--black); margin-bottom: 6px; }
+  .infowindow-category { font-size: 11px; color: var(--gray-500); margin-bottom: 8px; }
+  .infowindow-addr { font-size: 12px; color: var(--gray-700); margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--gray-100); }
+  .infowindow-phone { font-size: 13px; color: var(--red); font-weight: 700; margin-bottom: 12px; display: block; }
+  .infowindow-actions { display: flex; gap: 6px; margin-top: 10px; }
+  .infowindow-btn { flex: 1; padding: 9px 12px; border-radius: 10px; font-size: 11px; font-weight: 700; text-align: center; display: block; }
+  .infowindow-btn.primary { background: var(--red); color: var(--white) !important; }
+  .infowindow-btn.secondary { background: var(--gray-100); color: var(--gray-700) !important; }
+
+  .cta { max-width: 1152px; margin: 32px auto; background: linear-gradient(135deg, #7B0D1E, #B71C1C); border-radius: 24px; border: 1px solid rgba(255,213,79,0.55); padding: 36px 32px; display: flex; justify-content: space-between; align-items: center; }
+  .cta-tag { font-size: 11px; color: var(--red); font-weight: 800; }
+  .cta-title { font-size: 24px; color: var(--white); margin: 8px 0; font-weight: 900; }
+  .cta-desc { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.6; }
+  .btn-cta { background: var(--red); color: var(--white); border: none; padding: 14px 28px; border-radius: 12px; font-size: 13px; font-weight: 800; white-space: nowrap; }
+
+  .footer { background: #0B261B; padding: 36px 24px 28px; color: var(--gray-500); }
+  .footer-grid { max-width: 1200px; margin: 0 auto 24px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+  .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .footer-logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--red); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 800; font-size: 13px; }
+  .footer-brand { font-size: 14px; color: var(--white); font-weight: 800; }
+  .footer-desc { font-size: 11px; line-height: 1.7; opacity: 0.7; }
+  .footer-col-title { font-size: 11px; color: var(--white); font-weight: 700; margin-bottom: 10px; }
+  .footer-col p { font-size: 11px; opacity: 0.7; margin-bottom: 6px; cursor: pointer; }
+  .footer-bottom { max-width: 1200px; margin: 0 auto; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; display: flex; justify-content: space-between; font-size: 10px; opacity: 0.5; }
+
+  .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(25, 31, 40, 0.95); color: white; padding: 12px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 9999; opacity: 0; transition: all 0.3s ease; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .bottom-nav { display: none; }
+  @media (max-width: 768px) {
+    .bottom-nav { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--white); border-top: 1px solid var(--gray-100); padding: 8px 0 18px; position: sticky; bottom: 0; z-index: 100; }
+    .bottom-nav-item { text-align: center; cursor: pointer; padding: 4px 0; color: var(--gray-500); }
+    .bottom-nav-icon { display: flex; justify-content: center; align-items: center; height: 22px; }
+    .bottom-nav-label { font-size: 10px; color: var(--gray-500); margin-top: 4px; font-weight: 500; }
+    .bottom-nav-item.active { color: var(--red); }
+    .bottom-nav-item.active .bottom-nav-label { color: var(--red); font-weight: 700; }
+    body { padding-bottom: 66px; }
+  }
+</style>
+</head>
+
+<body>
+<canvas id="snow-canvas"></canvas>
+<div class="container">
+
+  <header class="header">
+    <div class="logo" onclick="goToHome()">
+      <div class="logo-mark">韓</div>
+      <div>
+        <p class="logo-text-ko">한식대첩</p>
+        <p class="logo-text-en">오점가 · OJEOMGA</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a onclick="document.getElementById('trending').scrollIntoView({behavior:'smooth'})">전체 식당</a>
+      <a onclick="document.getElementById('trending').scrollIntoView({behavior:'smooth'})">랭킹</a>
+      <a onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">사장님 가입</a>
+      <button class="btn-snow" id="snow-toggle" onclick="toggleSnow()">❄ 눈 내리기 ON</button>
+      <button class="btn-login">로그인</button>
+      <div class="nav-mobile">
+        <button class="btn-snow" id="snow-toggle-m" onclick="toggleSnow()" style="padding:6px 10px;">❄</button>
+        <div class="nav-icon">🔔</div>
+        <div class="nav-icon">≡</div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="xmas-lights" aria-hidden="true">
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span>
+    </div>
+    <div class="hero-snow-hill" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-text">
+        <span class="hero-tag" style="background: rgba(255,213,79,0.22); border: 1px solid rgba(255,213,79,0.7); color: #FFF8E1;">🎄 메리 크리스마스 · 전국 한식뷔페 지도</span>
+        <div class="hero-slogan">
+          <span class="line"><span class="big">오</span><span class="small">늘</span></span>
+          <span class="line"><span class="big">점</span><span class="small">심</span></span>
+          <span class="line"><span class="big">가</span><span class="small">성비로</span></span>
+        </div>
+        <p class="hero-desc">전국 한식뷔페를 지도 한 장에<br>추운 겨울에도 따뜻한 한 끼를 바로 찾아보세요</p>
+      </div>
+      <img class="hero-mascot-bg" src="mascot_xmas.png" alt="연말 특식 한식이" oncontextmenu="return false;">
+    </div>
+  </section>
+
+  <section class="search-section">
+    <div class="search-bar">
+      <input type="text" id="search-input" placeholder="전국 어디든 검색 (예: 송도, 여수, 포항, 강남)" onkeydown="if(event.key==='Enter') performSearch()">
+      <button class="btn-search" onclick="performSearch()">검색</button>
+    </div>
+    <div class="category-tabs">
+      <button class="category-tab active" data-category="buffet" onclick="switchCategory('buffet', this)">한식뷔페</button>
+      <button class="category-tab" data-category="hanjeongsik" onclick="switchCategory('hanjeongsik', this)">한정식</button>
+      <button class="category-tab" data-category="baekban" onclick="switchCategory('baekban', this)">백반·가정식</button>
+    </div>
+    <div class="filter-chips">
+      <span class="chip active" onclick="searchNearMe(this)">내 주변</span>
+      <span class="chip" onclick="showComingSoon('가격 필터')">1만원 이하</span>
+      <span class="chip" onclick="showComingSoon('HOT 필터')">인기</span>
+      <span class="chip" onclick="showComingSoon('자연후기 필터')">자연후기</span>
+      <span class="chip" onclick="showComingSoon('신규 필터')">신규</span>
+    </div>
+    <div class="region-selector">
+      <p class="region-selector-title">정확한 지역으로 검색<small>시/도 → 시/군/구 → 읍/면/동 순서로 선택하세요</small></p>
+      <div class="region-dropdowns">
+        <select id="select-sido" class="region-select" onchange="onSidoChange()"><option value="">시/도 선택</option></select>
+        <select id="select-sigungu" class="region-select" onchange="onSigunguChange()" disabled><option value="">시/군/구</option></select>
+        <select id="select-emd" class="region-select" disabled><option value="">읍/면/동</option></select>
+        <button class="btn-region-search" onclick="searchByRegionSelector()">이 지역 검색</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div><p class="stat-num" id="stat-total">-</p><p class="stat-label">검색된 식당</p></div>
+    <div><p class="stat-num green">실시간</p><p class="stat-label">카카오 연동</p></div>
+    <div><p class="stat-num red">무료</p><p class="stat-label">광고 없음</p></div>
+  </section>
+
+  <section class="map-section">
+    <div class="section-head">
+      <div><p class="section-tag">지도</p><h2 class="section-title">한식뷔페 검색 지도</h2><p class="section-sub">위에서 검색하면 결과가 지도에 표시돼요</p></div>
+    </div>
+    <div class="legend">
+      <p class="legend-title">마커 안내</p>
+      <div class="legend-item"><div class="legend-dot" style="background:#D4A017;color:#D4A017;"></div><span class="legend-text"><strong>1등 (금)</strong></span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#A8A8A8;color:#A8A8A8;"></div><span class="legend-text"><strong>2등 (은)</strong></span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#B87333;color:#B87333;"></div><span class="legend-text"><strong>3등 (동)</strong></span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#5C5C5C;color:#5C5C5C;"></div><span class="legend-text"><strong>4~9등</strong></span></div>
+      <div class="legend-item"><div class="legend-dot" style="background:#9CA3AF;color:#9CA3AF;"></div><span class="legend-text"><strong>10등 이하</strong></span></div>
+    </div>
+    <div id="kakao-map"></div>
+    <div id="search-info" class="map-search-info">검색창에 지역명을 입력하면 한식뷔페를 찾아드려요. (예: 강남, 마곡, 송파)</div>
+  </section>
+
+  <section class="block" id="trending">
+    <div class="section-head">
+      <div><p class="section-tag">실시간</p><h2 class="section-title" id="trending-title">서울 인기 한식뷔페 TOP 5</h2><p class="section-sub">카카오맵 실시간 데이터 · 클릭하면 지도에서 확인</p></div>
+      <a class="section-link" onclick="loadTrendingPlaces()">새로고침 ↻</a>
+    </div>
+    <div class="trending" id="trending-list"></div>
+    <button class="btn-full" onclick="document.getElementById('search-input').focus()">다른 지역 검색하기 →</button>
+  </section>
+
+  <section class="block">
+    <div class="section-head"><div><p class="section-tag">지역별</p><h2 class="section-title">지역별 한식뷔페</h2></div><a class="section-link">전체 →</a></div>
+    <div class="region-grid">
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1538485399081-7191377e8241?w=400&q=80')" onclick="searchByRegion('서울')"><p class="region-name">서울</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=80')" onclick="searchByRegion('경기')"><p class="region-name">경기</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1516214104703-d870798883c5?w=400&q=80')" onclick="searchByRegion('인천')"><p class="region-name">인천</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400&q=80')" onclick="searchByRegion('부산')"><p class="region-name">부산</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1535850579364-156c0a8a5da1?w=400&q=80')" onclick="searchByRegion('대구')"><p class="region-name">대구</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1601139592020-c3d4ca6b5e72?w=400&q=80')" onclick="searchByRegion('대전')"><p class="region-name">대전</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1578328819058-b69f3a3b0f6b?w=400&q=80')" onclick="searchByRegion('광주')"><p class="region-name">광주</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1604881991720-f91add269bed?w=400&q=80')" onclick="searchByRegion('울산')"><p class="region-name">울산</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1611346234856-acbf61ddf94f?w=400&q=80')" onclick="searchByRegion('세종')"><p class="region-name">세종</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1601021915557-d18b76a37ea1?w=400&q=80')" onclick="searchByRegion('강원')"><p class="region-name">강원</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1564594985645-4427056e22e2?w=400&q=80')" onclick="searchByRegion('충북')"><p class="region-name">충북</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1597083537564-46e9c8085bb4?w=400&q=80')" onclick="searchByRegion('충남')"><p class="region-name">충남</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1605649487212-47bdab064df7?w=400&q=80')" onclick="searchByRegion('전북')"><p class="region-name">전북</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1626808642875-0aa545482dfb?w=400&q=80')" onclick="searchByRegion('전남')"><p class="region-name">전남</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1601301139252-d3e2c43a3404?w=400&q=80')" onclick="searchByRegion('경북')"><p class="region-name">경북</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1599982137395-9a5fdba9ff3a?w=400&q=80')" onclick="searchByRegion('경남')"><p class="region-name">경남</p><p class="region-count">탭하여 검색</p></div>
+      <div class="region-card" style="background-image:url('https://images.unsplash.com/photo-1546874177-9e664107314e?w=400&q=80')" onclick="searchByRegion('제주')"><p class="region-name">제주</p><p class="region-count">탭하여 검색</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="section-head"><div><p class="section-tag" style="color:#FF5252;">내 주변</p><h2 class="section-title" id="hot-title">강남 인기 한식뷔페</h2><p class="section-sub">카카오맵 평점 순 · 클릭하면 지도에서 위치 확인</p></div><a class="section-link" onclick="loadHotPlaces()">새로고침 ↻</a></div>
+    <div class="hot-grid" id="hot-list"></div>
+  </section>
+
+  <section class="cta" id="cta">
+    <div><p class="cta-tag">사장님 전용</p><h3 class="cta-title">한식뷔페 사장님이세요?</h3><p class="cta-desc">가입은 무료, 사진 등록하면 ✓ 인증 식당 뱃지가 달려요.<br>따뜻한 연말, 우리 동네 손님들에게 매장을 알리세요.</p></div>
+    <button class="btn-cta">무료로 가입하기 →</button>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div><div class="footer-logo"><div class="footer-logo-mark">韓</div><p class="footer-brand">한식대첩</p></div><p class="footer-desc">오점가 — 오늘 점심은 가성비로<br>전국 한식뷔페 푸드맵</p></div>
+      <div class="footer-col"><p class="footer-col-title">서비스</p><p>전체 식당</p><p>랭킹</p><p>지도 보기</p></div>
+      <div class="footer-col"><p class="footer-col-title">사장님</p><p>무료 가입</p><p>사진 등록</p><p>광고 문의</p></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 한식대첩</span><span>이용약관 · 개인정보처리방침</span></div>
+  </footer>
+
+  <nav class="bottom-nav">
+    <div class="bottom-nav-item active"><div class="bottom-nav-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><p class="bottom-nav-label">홈</p></div>
+    <div class="bottom-nav-item" onclick="document.getElementById('search-input').focus()"><div class="bottom-nav-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><p class="bottom-nav-label">검색</p></div>
+    <div class="bottom-nav-item" onclick="document.getElementById('kakao-map').scrollIntoView({behavior:'smooth'})"><div class="bottom-nav-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></div><p class="bottom-nav-label">지도</p></div>
+    <div class="bottom-nav-item"><div class="bottom-nav-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><p class="bottom-nav-label">찜한곳</p></div>
+    <div class="bottom-nav-item"><div class="bottom-nav-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><p class="bottom-nav-label">마이</p></div>
+  </nav>
+</div>
+
+<script>
+  const snowCanvas = document.getElementById('snow-canvas');
+  const snowCtx = snowCanvas.getContext('2d');
+  let snowEnabled = true, snowflakes = [];
+  function resizeSnowCanvas() { snowCanvas.width = window.innerWidth; snowCanvas.height = window.innerHeight; }
+  window.addEventListener('resize', resizeSnowCanvas); resizeSnowCanvas();
+  function createSnowflakes(count) {
+    snowflakes = Array.from({length: count}, () => ({
+      x: Math.random() * snowCanvas.width, y: Math.random() * snowCanvas.height,
+      r: Math.random() * 3.5 + 1.5, speedY: Math.random() * 1.1 + 0.5,
+      speedX: Math.random() * 0.6 - 0.3, opacity: Math.random() * 0.65 + 0.35
+    }));
+  }
+  createSnowflakes(window.innerWidth < 768 ? 45 : 75);
+  function drawSnow() {
+    snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    if (snowEnabled) snowflakes.forEach(f => {
+      snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      snowCtx.fillStyle = `rgba(255,255,255,${f.opacity})`; snowCtx.fill();
+      f.y += f.speedY; f.x += f.speedX;
+      if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
+      if (f.x > snowCanvas.width) f.x = 0; if (f.x < 0) f.x = snowCanvas.width;
+    });
+    requestAnimationFrame(drawSnow);
+  }
+  drawSnow();
+  function toggleSnow() {
+    snowEnabled = !snowEnabled;
+    const btn = document.getElementById('snow-toggle'), btnM = document.getElementById('snow-toggle-m');
+    if (btn) { btn.textContent = snowEnabled ? '❄ 눈 내리기 ON' : '❄ 눈 내리기 OFF'; btn.classList.toggle('off', !snowEnabled); }
+    if (btnM) btnM.classList.toggle('off', !snowEnabled);
+    if (typeof showToast === 'function') showToast(snowEnabled ? '눈 내리는 효과를 켰어요' : '눈 내리는 효과를 껐어요');
+  }
+
+  let map, placesService, geocoder, markers = [], infowindows = [];
+  let userLocation = null, userRegionLabel = null, currentCategory = 'buffet', lastSearchType = 'region', lastSearchValue = '서울';
+  const CATEGORY_KEYWORDS = {
+    buffet: ['한식뷔페', '한식부페', '한식 무한리필', '시골밥상뷔페'],
+    hanjeongsik: ['한정식', '한정식집', '코스요리 한정식'],
+    baekban: ['백반', '가정식백반', '가정식', '집밥']
+  };
+  const CATEGORY_LABELS = { buffet: '한식뷔페', hanjeongsik: '한정식', baekban: '백반·가정식' };
+
+  function showToast(msg) {
+    document.querySelector('.toast')?.remove();
+    const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2500);
+  }
+  function showComingSoon(name) { showToast(`${name}는 준비 중이에요!`); }
+  function goToHome() { document.getElementById('search-input').value = ''; window.scrollTo({top:0, behavior:'smooth'}); setTimeout(() => searchKeyword('서울'), 300); showToast('홈으로 돌아왔어요'); }
+  function switchCategory(cat, el) {
+    if (cat === currentCategory) return; currentCategory = cat;
+    document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active')); el?.classList.add('active');
+    showToast(`${CATEGORY_LABELS[cat]} 검색으로 전환했어요`);
+    if (lastSearchType === 'location' && userLocation) searchByLocation(userLocation.lat, userLocation.lng);
+    else searchKeyword(lastSearchValue || userRegionLabel || '서울');
+  }
+  function searchNearMe(el) {
+    document.querySelectorAll('.filter-chips .chip').forEach(c => c.classList.remove('active')); el.classList.add('active');
+    document.getElementById('kakao-map')?.scrollIntoView({behavior:'smooth', block:'center'});
+    if (!navigator.geolocation) { showToast('위치 기능을 지원하지 않아요'); return; }
+    showToast('위치를 받아오는 중...');
+    navigator.geolocation.getCurrentPosition(p => searchByLocation(p.coords.latitude, p.coords.longitude), () => showToast('위치 권한을 허용하거나 지역을 검색해주세요.'));
+  }
+  function searchByLocation(lat, lng) {
+    if (!placesService) return; lastSearchType = 'location'; userLocation = {lat, lng};
+    const pos = new kakao.maps.LatLng(lat, lng); map.setCenter(pos); map.setLevel(3);
+    const kws = CATEGORY_KEYWORDS[currentCategory] || CATEGORY_KEYWORDS.buffet, all = [], seen = new Set(); let done = 0;
+    kws.forEach(kw => placesService.keywordSearch(kw, (d, s) => {
+      done++; if (s === kakao.maps.services.Status.OK) d.forEach(p => { if (!seen.has(p.id)) { seen.add(p.id); all.push(p); } });
+      if (done === kws.length) {
+        all.sort((a,b) => parseInt(a.distance) - parseInt(b.distance));
+        clearMarkers(); all.slice(0,15).forEach((p,i) => displayMarker(p,i));
+        map.setCenter(pos); map.setLevel(3);
+        geocoder?.coord2RegionCode(lng, lat, (r, st) => {
+          const lbl = (st === kakao.maps.services.Status.OK && r?.[0]) ? (r[0].region_3depth_name || r[0].region_2depth_name || '내 주변') : '내 주변';
+          userRegionLabel = lbl; loadTrendingPlaces(lbl); loadHotPlaces(lbl);
+        });
+      }
+    }, {location:pos, radius:1500, sort:kakao.maps.services.SortBy.DISTANCE, size:15}));
+  }
+  function multiKeywordSearch(base, cb) {
+    const clean = base.replace(/한식뷔페|한정식|백반|가정식|집밥|뷔페|부페/g, '').trim();
+    const kws = CATEGORY_KEYWORDS[currentCategory] || CATEGORY_KEYWORDS.buffet, all = [], ids = new Set(), names = new Set(); let done = 0;
+    kws.forEach(kw => placesService.keywordSearch(`${clean} ${kw}`, (d, s) => {
+      done++; if (s === kakao.maps.services.Status.OK) d.forEach(p => {
+        const k = (p.place_name + (p.road_address_name || p.address_name || '')).replace(/\s/g,'');
+        if (!ids.has(p.id) && !names.has(k)) { ids.add(p.id); names.add(k); all.push(p); }
+      });
+      if (done === kws.length) cb(all, clean);
+    }, {size:15}));
+  }
+  function searchKeyword(kw) {
+    if (!placesService) return; lastSearchType = 'keyword'; lastSearchValue = kw;
+    const info = document.getElementById('search-info'); info.classList.remove('success','error'); info.textContent = `${CATEGORY_LABELS[currentCategory]} 검색 중...`;
+    multiKeywordSearch(kw, (all, clean) => {
+      if (!all.length) { clearMarkers(); info.textContent = `"${clean}" 검색 결과가 없어요.`; info.classList.add('error'); return; }
+      clearMarkers(); const b = new kakao.maps.LatLngBounds();
+      all.slice(0,45).forEach((p,i) => { displayMarker(p,i); b.extend(new kakao.maps.LatLng(p.y, p.x)); });
+      map.setBounds(b); info.textContent = `"${clean}" ${CATEGORY_LABELS[currentCategory]} ${Math.min(all.length,45)}곳을 찾았어요.`; info.classList.add('success');
+      loadTrendingPlaces(kw); loadHotPlaces(kw);
+    });
+  }
+  function performSearch() { const v = document.getElementById('search-input').value.trim(); searchKeyword(v || userRegionLabel || '서울'); }
+  function searchByRegion(r) { lastSearchType='region'; lastSearchValue=r; document.getElementById('search-input').value=r; document.getElementById('kakao-map').scrollIntoView({behavior:'smooth'}); setTimeout(()=>searchKeyword(r),400); }
+  function loadTrendingPlaces(r) {
+    if (!placesService) return; const lbl = (r || userRegionLabel || '서울').replace(/한식뷔페|한정식|백반|가정식/g,'').trim();
+    document.getElementById('trending-title').textContent = `${lbl} 인기 한식뷔페·한정식 TOP 5`;
+    multiKeywordSearch(lbl, all => {
+      document.getElementById('stat-total').textContent = all.length + '+';
+      const top = all.slice(0,5), imgs = ['https://images.unsplash.com/photo-1583224964978-2257b960c3d3?w=200&q=80','https://images.unsplash.com/photo-1617692855027-33b14f061079?w=200&q=80','https://images.unsplash.com/photo-1589647363585-f4a7d3877b10?w=200&q=80','https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=200&q=80','https://images.unsplash.com/photo-1635363638580-c2809d049eee?w=200&q=80'];
+      const el = document.getElementById('trending-list');
+      el.innerHTML = top.map((p,i) => `<div class="trending-row" data-i="${i}"><div class="rank-num ${i<3?'':'dim'}">${String(i+1).padStart(2,'0')}</div><div class="rank-thumb" style="background-image:url('${imgs[i]}')"></div><div class="rank-info"><div class="rank-name-row"><span class="rank-name">${p.place_name}</span>${i===0?'<span class="badge badge-hot">HOT</span>':''}</div><p class="rank-meta">${p.address_name?.split(' ').slice(1,3).join(' ')||lbl}</p></div><div class="rank-stats"><p style="font-size:11px;color:var(--gray-500);">카카오 검색</p><p style="font-size:11px;color:var(--green);font-weight:600;">위치보기 →</p></div></div>`).join('');
+      el.querySelectorAll('.trending-row').forEach(row => row.addEventListener('click', () => { const p = top[+row.dataset.i]; if (p) { clearMarkers(); displayMarker(p,0); map.setCenter(new kakao.maps.LatLng(p.y,p.x)); map.setLevel(3); document.getElementById('kakao-map').scrollIntoView({behavior:'smooth'}); } }));
+    });
+  }
+  function loadHotPlaces(r) {
+    if (!placesService) return; const lbl = (r || userRegionLabel || '강남').replace(/한식뷔페|한정식|백반|가정식/g,'').trim();
+    document.getElementById('hot-title').textContent = `${lbl} 인기 한식뷔페·한정식`;
+    multiKeywordSearch(lbl, all => {
+      const top = all.slice(0,3), imgs = ['https://images.unsplash.com/photo-1583224964978-2257b960c3d3?w=600&q=80','https://images.unsplash.com/photo-1617692855027-33b14f061079?w=600&q=80','https://images.unsplash.com/photo-1589647363585-f4a7d3877b10?w=600&q=80'];
+      const el = document.getElementById('hot-list');
+      el.innerHTML = top.map((p,i) => `<div class="hot-card" data-i="${i}"><div class="hot-image" style="background-image:url('${imgs[i]}')"><span class="hot-rank-badge">${i+1}위</span>${i===0?`<span class="hot-cert-badge">${lbl}</span>`:''}<p class="hot-photo-count">${p.phone||'전화번호 없음'}</p></div><div class="hot-info"><p class="hot-name">${p.place_name}</p><p class="hot-meta">${p.address_name?.split(' ').slice(1,3).join(' ')||lbl}</p><div class="hot-stats"><span class="hot-rating">위치 확인</span><span class="hot-natural">카카오 등록</span></div></div></div>`).join('');
+      el.querySelectorAll('.hot-card').forEach(c => c.addEventListener('click', () => { const p = top[+c.dataset.i]; if (p) { clearMarkers(); displayMarker(p,0); map.setCenter(new kakao.maps.LatLng(p.y,p.x)); map.setLevel(3); document.getElementById('kakao-map').scrollIntoView({behavior:'smooth'}); } }));
+    });
+  }
+  function displayMarker(p, i) {
+    const pos = new kakao.maps.LatLng(p.y, p.x);
+    const colors = ['#D4A017','#A8A8A8','#B87333'], c = colors[i] || (i<9?'#5C5C5C':'#9CA3AF'), s = i===0?1.25:i===1?1.15:i===2?1.08:i<9?0.95:0.85;
+    const w = Math.round(50*s), h = Math.round(60*s);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 50 60"><line x1="8" y1="58" x2="8" y2="6" stroke="#2A2A2A" stroke-width="2.2"/><circle cx="8" cy="58" r="2.5" fill="#2A2A2A"/><path d="M 8 6 Q 22 9 38 6 Q 32 18 38 28 Q 22 25 8 28 Z" fill="${c}" stroke="#2A2A2A" stroke-width="1.2"/>${i<9?`<text x="22" y="20" text-anchor="middle" font-size="13" font-weight="800" fill="#FFF">${i+1}</text>`:''}</svg>`;
+    const marker = new kakao.maps.Marker({map, position:pos, image:new kakao.maps.MarkerImage('data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svg))), new kakao.maps.Size(w,h), {offset:new kakao.maps.Point(Math.round(8*s),h-2)})});
+    markers.push(marker);
+    const iw = new kakao.maps.InfoWindow({content:`<div class="infowindow-content"><span class="infowindow-rank ${i===0?'gold':i===1?'silver':i===2?'bronze':'normal'}">${i+1}등</span><div class="infowindow-name">${p.place_name}</div><div class="infowindow-addr">${p.road_address_name||p.address_name}</div>${p.phone?`<a href="tel:${p.phone}" class="infowindow-phone">${p.phone}</a>`:''}<div class="infowindow-actions"><a href="${p.place_url||'https://map.kakao.com/link/search/'+encodeURIComponent(p.place_name)}" target="_blank" class="infowindow-btn primary">사진·후기 보기</a><a href="https://map.kakao.com/link/search/${encodeURIComponent(p.place_name)}" target="_blank" class="infowindow-btn secondary">길찾기</a></div></div>`, removable:true});
+    infowindows.push(iw);
+    kakao.maps.event.addListener(marker, 'click', () => { infowindows.forEach(x=>x.close()); iw.open(map, marker); });
+  }
+  function clearMarkers() { markers.forEach(m=>m.setMap(null)); infowindows.forEach(i=>i.close()); markers=[]; infowindows=[]; }
+
+  const REGIONS = { "서울특별시": { "강남구": ["역삼동","삼성동","대치동","청담동"], "서초구": ["서초동","반포동","방배동"], "송파구": ["잠실동","가락동","문정동"] }, "경기도": { "수원시 영통구": ["영통동","매탄동","광교동"], "성남시 분당구": ["서현동","판교동","정자동"] }, "인천광역시": { "연수구": ["송도동","연수동","동춘동"] } };
+  function initRegionSelector() { const s = document.getElementById('select-sido'); Object.keys(REGIONS).forEach(k => s.add(new Option(k,k))); }
+  function onSidoChange() { const sido = document.getElementById('select-sido').value, sg = document.getElementById('select-sigungu'), emd = document.getElementById('select-emd'); sg.innerHTML='<option value="">시/군/구</option>'; emd.innerHTML='<option value="">읍/면/동</option>'; emd.disabled=true; if(!sido){sg.disabled=true;return;} Object.keys(REGIONS[sido]).forEach(k=>sg.add(new Option(k,k))); sg.disabled=false; }
+  function onSigunguChange() { const sido = document.getElementById('select-sido').value, sg = document.getElementById('select-sigungu').value, emd = document.getElementById('select-emd'); emd.innerHTML='<option value="">읍/면/동 (선택사항)</option>'; if(!sg){emd.disabled=true;return;} REGIONS[sido][sg].forEach(k=>emd.add(new Option(k,k))); emd.disabled=false; }
+  function searchByRegionSelector() { const sido=document.getElementById('select-sido').value, sg=document.getElementById('select-sigungu').value, emd=document.getElementById('select-emd').value; if(!sido||!sg){alert('시/도와 시/군/구를 선택해주세요!');return;} searchKeyword(`${sg} ${emd||''} 한식뷔페`.trim()); }
+
+  window.addEventListener('load', () => {
+    initRegionSelector();
+    if (typeof kakao === 'undefined') return;
+    kakao.maps.load(() => {
+      map = new kakao.maps.Map(document.getElementById('kakao-map'), {center:new kakao.maps.LatLng(37.5665,126.9780), level:7});
+      map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+      placesService = new kakao.maps.services.Places(); geocoder = new kakao.maps.services.Geocoder();
+      searchKeyword('서울');
+    });
+  });
+  document.querySelector('.btn-cta')?.addEventListener('click', () => alert('사장님 가입 페이지는 다음 단계에서 구현됩니다!'));
+  document.querySelectorAll('.bottom-nav-item').forEach(i => i.addEventListener('click', () => { document.querySelectorAll('.bottom-nav-item').forEach(x=>x.classList.remove('active')); i.classList.add('active'); }));
+</script>
+</body>
+</html>
