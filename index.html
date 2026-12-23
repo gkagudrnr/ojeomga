@@ -79,7 +79,8 @@
   }
 
   .container {
-    max-width: 1200px;
+    width: 100%;
+    max-width: 100%;
     margin: 0 auto;
     background: var(--white);
     min-height: 100vh;
@@ -89,7 +90,7 @@
   .header {
     background: rgba(255,255,255,0.95);
     backdrop-filter: blur(12px);
-    border-bottom: 2px solid var(--xmas-green);
+    border-bottom: 2px solid var(--red);
     padding: 14px 24px;
     display: flex;
     justify-content: space-between;
@@ -145,23 +146,72 @@
   /* HERO - 그린 배경 + 슬로건 좌측 + 한식이 캐릭터 우측 (또렷하게) */
   .hero {
     position: relative;
-    background: linear-gradient(135deg, #0D3324 0%, #1B5E20 55%, #14452F 100%);
+    background: radial-gradient(circle at 75% 40%, #C62828 0%, #8E0000 55%, #4A0007 100%);
     overflow: hidden;
-    min-height: 400px;
+    min-height: 420px;
   }
-  .hero::before {
-    content: '';
+  /* 상단 크리스마스 전구 줄 (페어리 라이트) */
+  .xmas-lights {
     position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 4px;
-    background: repeating-linear-gradient(
-      90deg,
-      #D32F2F 0px, #D32F2F 24px,
-      #FFFFFF 24px, #FFFFFF 36px,
-      #FFD54F 36px, #FFD54F 60px,
-      #FFFFFF 60px, #FFFFFF 72px
-    );
-    z-index: 3;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    z-index: 4;
+    pointer-events: none;
+    border-top: 2px solid rgba(255,255,255,0.25);
+  }
+  .xmas-bulb {
+    width: 10px;
+    height: 14px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    margin-top: 2px;
+    animation: twinkle 1.8s infinite alternate ease-in-out;
+    box-shadow: 0 0 12px 2px currentColor;
+  }
+  .xmas-bulb:nth-child(3n+1) { background: #FFD54F; color: #FFD54F; animation-delay: 0s; }
+  .xmas-bulb:nth-child(3n+2) { background: #4CAF50; color: #66BB6A; animation-delay: 0.6s; }
+  .xmas-bulb:nth-child(3n)   { background: #FFFFFF; color: #FFFFFF; animation-delay: 1.2s; }
+  @keyframes twinkle {
+    0% { opacity: 0.45; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.1); }
+  }
+  /* 히어로 하단 배경 눈밭 언덕 + 은은한 트리 실루엣 장식 */
+  .hero-snow-hill {
+    position: absolute;
+    bottom: -18px;
+    left: -5%;
+    right: -5%;
+    height: 75px;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 50% 50% 0 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .hero-tree-svg {
+    position: absolute;
+    bottom: -10px;
+    left: 24px;
+    width: 160px;
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.28));
+    opacity: 0.92;
+  }
+  .hero-tree-svg.right {
+    left: auto;
+    right: 24px;
+    width: 130px;
+    bottom: -12px;
+    opacity: 0.85;
+  }
+  @media (max-width: 960px) {
+    .hero-tree-svg { width: 100px; left: 6px; opacity: 0.7; }
+    .hero-tree-svg.right { display: none; }
   }
   .hero-content {
     position: relative;
@@ -238,7 +288,8 @@
   /* SEARCH BAR (overlapping hero) */
   .search-section {
     padding: 0 24px;
-    margin-top: -36px;
+    margin: -36px auto 0;
+    max-width: 1200px;
     position: relative;
     z-index: 10;
   }
@@ -428,7 +479,8 @@
 
   /* STATS BAR */
   .stats {
-    margin: 24px;
+    max-width: 1200px;
+    margin: 24px auto;
     padding: 24px;
     background: var(--white);
     border: 1px solid var(--gray-100);
@@ -444,7 +496,7 @@
     font-weight: 900;
     letter-spacing: -1px;
   }
-  .stat-num.green { color: var(--green); }
+  .stat-num.green { color: var(--xmas-green); }
   .stat-num.red { color: var(--red); }
   .stat-label {
     font-size: 11px;
@@ -464,7 +516,7 @@
   }
 
   /* SECTION */
-  section.block { padding: 24px; }
+  section.block { padding: 24px; max-width: 1200px; margin: 0 auto; }
   @media (max-width: 768px) { section.block { padding: 16px; } }
 
   .section-head {
@@ -720,6 +772,8 @@
   /* MAP */
   .map-section {
     padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
   }
   @media (max-width: 768px) { .map-section { padding: 16px; } }
   
@@ -855,10 +909,11 @@
 
   /* CTA */
   .cta {
-    margin: 32px 24px;
-    background: linear-gradient(135deg, #0D3324, #14452F);
+    max-width: 1152px;
+    margin: 32px auto;
+    background: linear-gradient(135deg, #7B0D1E, #B71C1C);
     border-radius: 24px;
-    border: 1px solid rgba(255,213,79,0.35);
+    border: 1px solid rgba(255,213,79,0.55);
     padding: 36px 32px;
     display: flex;
     justify-content: space-between;
@@ -915,10 +970,11 @@
     color: var(--gray-500);
   }
   .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto 24px;
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
     gap: 32px;
-    margin-bottom: 24px;
   }
   .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
   .footer-logo-mark {
@@ -936,6 +992,8 @@
   .footer-col p { font-size: 11px; opacity: 0.7; margin-bottom: 6px; cursor: pointer; }
   .footer-col p:hover { opacity: 1; color: var(--white); }
   .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
     border-top: 1px solid rgba(255,255,255,0.08);
     padding-top: 16px;
     display: flex;
@@ -1032,9 +1090,52 @@
 
   <!-- HERO -->
   <section class="hero">
+    <div class="xmas-lights" aria-hidden="true">
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
+      <span class="xmas-bulb"></span>
+    </div>
+    <div class="hero-snow-hill" aria-hidden="true"></div>
+        <svg class="hero-tree-svg" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="68" y="160" width="24" height="32" rx="4" fill="#5D4037"/>
+      <polygon points="80,18 32,82 128,82" fill="#1B5E20"/>
+      <polygon points="80,55 24,125 136,125" fill="#2E7D32"/>
+      <polygon points="80,96 14,168 146,168" fill="#1B5E20"/>
+      <!-- Star -->
+      <polygon points="80,4 84,15 96,15 86,22 90,33 80,26 70,33 74,22 64,15 76,15" fill="#FFD54F"/>
+      <!-- Ornaments -->
+      <circle cx="62" cy="70" r="6" fill="#FF5252"/>
+      <circle cx="96" cy="64" r="5" fill="#FFD54F"/>
+      <circle cx="82" cy="96" r="6" fill="#FFFFFF"/>
+      <circle cx="52" cy="112" r="6" fill="#FFD54F"/>
+      <circle cx="110" cy="114" r="6" fill="#FF5252"/>
+      <circle cx="42" cy="150" r="7" fill="#FF5252"/>
+      <circle cx="76" cy="144" r="6" fill="#FFD54F"/>
+      <circle cx="114" cy="148" r="7" fill="#FFFFFF"/>
+      <circle cx="95" cy="128" r="4" fill="#FFD54F"/>
+      <circle cx="64" cy="128" r="4" fill="#FFFFFF"/>
+    </svg>
+    <svg class="hero-tree-svg right" viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="68" y="160" width="24" height="32" rx="4" fill="#5D4037"/>
+      <polygon points="80,22 36,86 124,86" fill="#1B5E20"/>
+      <polygon points="80,60 26,128 134,128" fill="#2E7D32"/>
+      <polygon points="80,100 18,168 142,168" fill="#1B5E20"/>
+      <polygon points="80,8 84,19 96,19 86,26 90,37 80,30 70,37 74,26 64,19 76,19" fill="#FFD54F"/>
+      <circle cx="66" cy="72" r="5" fill="#FFD54F"/>
+      <circle cx="96" cy="70" r="6" fill="#FF5252"/>
+      <circle cx="78" cy="108" r="6" fill="#FF5252"/>
+      <circle cx="52" cy="120" r="5" fill="#FFFFFF"/>
+      <circle cx="112" cy="118" r="5" fill="#FFD54F"/>
+      <circle cx="46" cy="152" r="6" fill="#FFD54F"/>
+      <circle cx="88" cy="146" r="7" fill="#FFFFFF"/>
+      <circle cx="118" cy="150" r="6" fill="#FF5252"/>
+    </svg>
     <div class="hero-content">
       <div class="hero-text">
-        <span class="hero-tag">메리 크리스마스 · 전국 한식뷔페 지도</span>
+        <span class="hero-tag" style="background: rgba(255,213,79,0.22); border: 1px solid rgba(255,213,79,0.7); color: #FFF8E1;">🎄 메리 크리스마스 · 전국 한식뷔페 지도</span>
         <div class="hero-slogan">
           <span class="line"><span class="big">오</span><span class="small">늘</span></span>
           <span class="line"><span class="big">점</span><span class="small">심</span></span>
@@ -2450,10 +2551,10 @@
       snowflakes.push({
         x: Math.random() * snowCanvas.width,
         y: Math.random() * snowCanvas.height,
-        r: Math.random() * 2.8 + 1.2,
+        r: Math.random() * 3.5 + 1.5,
         speedY: Math.random() * 1.1 + 0.5,
         speedX: Math.random() * 0.6 - 0.3,
-        opacity: Math.random() * 0.6 + 0.3
+        opacity: Math.random() * 0.65 + 0.35
       });
     }
   }
