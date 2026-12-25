@@ -141,114 +141,86 @@
     .nav-mobile { display: none; }
   }
 
+  /* ===== 메인 배너 (자동 회전) ===== */
   .hero {
-    position: relative;
-    background: radial-gradient(circle at 75% 40%, #C62828 0%, #8E0000 55%, #4A0007 100%);
-    overflow: hidden;
-    min-height: 420px;
+    --hero-h: 460px;                          /* 배너 높이 */
+    --scene-h: min(432px, 40vw);              /* 한식이 그림 높이 */
+    --floor: calc(var(--scene-h) * 0.7262);   /* 그림 속 벽/식탁 경계선 */
+    position: relative; overflow: hidden; height: var(--hero-h);
+    background: #113A26; touch-action: pan-y;
   }
-  .xmas-lights {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 36px;
-    display: flex;
-    justify-content: space-around;
-    align-items: flex-start;
-    z-index: 4;
-    pointer-events: none;
-    border-top: 2px solid rgba(255,255,255,0.25);
+  .hero-track { display: flex; height: 100%; will-change: transform; }
+  .hero-slide { position: relative; flex: 0 0 100%; width: 100%; height: 100%; overflow: hidden; }
+  .hero-inner { position: relative; height: 100%; max-width: 1240px; margin: 0 auto; padding: 0 48px; }
+  .hero-text { position: relative; z-index: 3; padding-top: 88px; width: max-content; max-width: 100%; }
+
+  /* 1번: 그림 속 벽·식탁 색을 배너 전체로 이어서 네모 경계를 없앰 */
+  .slide-xmas { background: linear-gradient(180deg, #113A26 0 var(--floor), #285E40 var(--floor) 100%); }
+  .hero-scene { position: absolute; z-index: 1; top: 0; right: 0; height: var(--scene-h); aspect-ratio: 16 / 9; }
+  .hero-scene img {
+    display: block; width: 100%; height: 100%;
+    -webkit-mask-image: linear-gradient(#000 12%, transparent 21%), linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+    mask-image: linear-gradient(#000 12%, transparent 21%), linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
   }
-  .xmas-bulb {
-    width: 10px; height: 14px;
-    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-    margin-top: 2px;
-    animation: twinkle 1.8s infinite alternate ease-in-out;
-    box-shadow: 0 0 12px 2px currentColor;
+  .hero-scene::before, .hero-scene::after {   /* 양옆으로 이어지는 전구 장식 */
+    content: ''; position: absolute; z-index: -1; top: 0; width: 100vw; height: 21.16%;
+    background: url(hansik_garland.webp) repeat-x; background-size: auto 100%;
+    -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent);
   }
-  .xmas-bulb:nth-child(3n+1) { background: #FFD54F; color: #FFD54F; animation-delay: 0s; }
+  .hero-scene::before { right: calc(100% - 1px); background-position: right top; }
+  .hero-scene::after { left: calc(100% - 1px); background-position: left top; }
+
+  .slide-map { background: radial-gradient(circle at 74% 42%, #C62828 0%, #98100F 52%, #5A0509 100%); }
+  .slide-owner { background: linear-gradient(180deg, #101B3B 0%, #22305E 70%, #E9EEF7 70.2%, #CDD8EA 100%); }
+  .hero-art { position: absolute; z-index: 1; right: 48px; top: 40px; width: min(590px, 53vw); }
+  .hero-art svg { display: block; width: 100%; height: auto; }
+  .hero-art img { position: absolute; left: -9%; bottom: 1%; width: 48%; height: auto; filter: drop-shadow(0 10px 14px rgba(0,0,0,0.28)); }
+  .hero img { user-select: none; -webkit-user-drag: none; pointer-events: none; }
+
+  .xmas-lights { position: absolute; top: 0; left: 0; right: 0; height: 36px; display: flex; justify-content: space-around; z-index: 4; pointer-events: none; border-top: 2px solid rgba(255,255,255,0.25); }
+  .xmas-bulb { width: 10px; height: 14px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; margin-top: 2px; animation: twinkle 1.8s infinite alternate ease-in-out; box-shadow: 0 0 12px 2px currentColor; }
+  .xmas-bulb:nth-child(3n+1) { background: #FFD54F; color: #FFD54F; }
   .xmas-bulb:nth-child(3n+2) { background: #4CAF50; color: #66BB6A; animation-delay: 0.6s; }
   .xmas-bulb:nth-child(3n)   { background: #FFFFFF; color: #FFFFFF; animation-delay: 1.2s; }
-  @keyframes twinkle {
-    0% { opacity: 0.45; transform: scale(0.9); }
-    100% { opacity: 1; transform: scale(1.1); }
-  }
-  .hero-snow-hill {
-    position: absolute;
-    bottom: -18px; left: -5%; right: -5%;
-    height: 75px;
-    background: rgba(255, 255, 255, 0.14);
-    border-radius: 50% 50% 0 0;
-    z-index: 1;
-    pointer-events: none;
-  }
-  .hero-tree-svg,
-  .hero-tree-svg.right {
-    display: none;
-  }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    padding: 48px 48px 70px;
-    max-width: 1240px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-  }
-  .hero-text { flex-shrink: 0; }
-  .hero-mascot-bg {
-    width: 640px;
-    max-width: 100%;
-    height: auto;
-    flex-shrink: 0;
-    border-radius: 28px;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
-    -webkit-mask-image: radial-gradient(ellipse 78% 74% at 50% 50%, #000 62%, rgba(0,0,0,0.65) 82%, transparent 100%);
-    mask-image: radial-gradient(ellipse 78% 74% at 50% 50%, #000 62%, rgba(0,0,0,0.65) 82%, transparent 100%);
-    border: none;
-    user-select: none;
-    -webkit-user-drag: none;
-    pointer-events: none;
-  }
-  .hero-tag {
-    display: inline-block;
-    background: rgba(255,255,255,0.2);
-    color: #FFFFFF;
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    margin-bottom: 24px;
-  }
-  .hero-slogan { line-height: 1.0; margin-bottom: 24px; }
+  @keyframes twinkle { 0% { opacity: 0.45; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1.1); } }
+
+  .hero-tag { display: inline-block; background: rgba(255,213,79,0.18); border: 1px solid rgba(255,213,79,0.7); color: #FFF8E1; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
+  .hero-slogan { line-height: 1.0; margin-bottom: 14px; }
   .hero-slogan .line { display: block; }
-  .hero-slogan .big {
-    font-size: 60px; font-weight: 900; color: #FFEB3B;
-    letter-spacing: -2px; text-shadow: 0 3px 14px rgba(0,0,0,0.22);
-  }
-  .hero-slogan .small {
-    font-size: 22px; font-weight: 500; color: #F1F8E9;
-    letter-spacing: -0.5px; text-shadow: 0 2px 8px rgba(0,0,0,0.15);
-  }
-  .hero-desc {
-    font-size: 14px; color: rgba(255,255,255,0.95);
-    line-height: 1.6; font-weight: 500; text-shadow: 0 1px 6px rgba(0,0,0,0.12);
-  }
+  .hero-slogan .big { font-size: 54px; font-weight: 900; color: #FFEB3B; letter-spacing: -2px; text-shadow: 0 3px 14px rgba(0,0,0,0.22); }
+  .hero-slogan .small { font-size: 22px; font-weight: 500; color: #F1F8E9; letter-spacing: -0.5px; text-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .hero-title { font-size: 42px; line-height: 1.25; font-weight: 900; color: #fff; letter-spacing: -1.5px; margin-bottom: 14px; word-break: keep-all; }
+  .hero-title em { font-style: normal; color: #FFEB3B; }
+  .hero-desc { font-size: 14px; color: rgba(255,255,255,0.95); line-height: 1.6; font-weight: 500; text-shadow: 0 1px 6px rgba(0,0,0,0.25); }
+  .hero-btn { margin-top: 18px; border: none; border-radius: 12px; background: #FFEB3B; color: #191F28; font-size: 14px; font-weight: 800; padding: 13px 22px; }
+  .hero-btn:hover { background: #FFF176; }
+
+  .hero-ctrl { position: absolute; z-index: 5; left: max(48px, calc(50% - 572px)); bottom: 50px; display: flex; align-items: center; background: rgba(0,0,0,0.45); border-radius: 999px; padding: 0 4px; color: #fff; }
+  .hero-ctrl button { width: 32px; height: 32px; border: none; background: none; color: #fff; display: grid; place-items: center; border-radius: 50%; }
+  .hero-ctrl button:focus-visible, .hero-btn:focus-visible { outline: 2px solid #FFEB3B; outline-offset: 2px; }
+  .hero-ctrl svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .hero-count { font-size: 12px; font-weight: 700; min-width: 34px; text-align: center; font-variant-numeric: tabular-nums; }
 
   @media (max-width: 768px) {
-    .hero { min-height: 340px; }
-    .hero-content { padding: 36px 18px 80px; gap: 8px; }
-    .hero-slogan .big { font-size: 44px; letter-spacing: -1.5px; }
-    .hero-slogan .small { font-size: 17px; }
-    .hero-desc { font-size: 12px; }
-    .hero-mascot-bg { width: 260px; }
-  }
-  @media (max-width: 480px) {
-    .hero-slogan .big { font-size: 38px; }
+    #snow-toggle, #bgm-toggle { display: none; }
+    .hero { --scene-h: 56.25vw; --hero-h: calc(56.25vw + 216px); }
+    .hero-inner { padding: 0 18px; }
+    .hero-text { width: auto; padding-top: calc(var(--scene-h) + 14px); }
+    .hero-scene { left: 0; right: 0; width: 100%; }
+    .hero-scene img { -webkit-mask-image: none; mask-image: none; }
+    .hero-tag { font-size: 11px; padding: 4px 11px; margin-bottom: 10px; }
+    .slide-xmas .hero-text { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: center; }
+    .slide-xmas .hero-tag { grid-column: 1 / -1; justify-self: start; }
+    .hero-slogan { margin: 0; }
+    .hero-slogan .big { font-size: 34px; letter-spacing: -1px; }
     .hero-slogan .small { font-size: 15px; }
-    .hero-mascot-bg { width: 210px; }
+    .hero-title { font-size: 23px; letter-spacing: -0.8px; margin-bottom: 6px; }
+    .hero-desc { font-size: 12.5px; word-break: keep-all; }
+    .hero-btn { margin-top: 10px; padding: 9px 16px; font-size: 13px; }
+    .slide-owner { background: linear-gradient(180deg, #101B3B 0, #22305E calc(var(--scene-h) + 4px), #17224A calc(var(--scene-h) + 4px), #17224A 100%); }
+    .hero-art { top: 26px; left: 50%; right: auto; transform: translateX(-50%); width: calc((var(--scene-h) - 22px) * 1.553); }
+    .hero-ctrl { left: auto; right: 14px; bottom: 38px; }
+    .hero-ctrl button { width: 30px; height: 30px; }
   }
 
   .search-section { padding: 0 24px; margin: -36px auto 0; max-width: 1200px; position: relative; z-index: 10; }
@@ -406,36 +378,92 @@
       <a onclick="document.getElementById('trending').scrollIntoView({behavior:'smooth'})">랭킹</a>
       <a onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">사장님 가입</a>
       <button class="btn-snow" id="snow-toggle" onclick="toggleSnow()">❄ 눈 내리기 ON</button>
+      <button class="btn-snow off" id="bgm-toggle" onclick="toggleBgm()" aria-pressed="false">♪ 캐럴 OFF</button>
       <button class="btn-login">로그인</button>
       <div class="nav-mobile">
-        <button class="btn-snow" id="snow-toggle-m" onclick="toggleSnow()" style="padding:6px 10px;">❄</button>
+        <button class="btn-snow" id="snow-toggle-m" onclick="toggleSnow()" style="padding:6px 10px;" aria-label="눈 내리기 켜고 끄기">❄</button>
+        <button class="btn-snow off" id="bgm-toggle-m" onclick="toggleBgm()" style="padding:6px 12px;" aria-label="캐럴 켜고 끄기" aria-pressed="false">♪</button>
         <div class="nav-icon">🔔</div>
         <div class="nav-icon">≡</div>
       </div>
     </nav>
   </header>
 
-  <section class="hero">
-    <div class="xmas-lights" aria-hidden="true">
-      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-      <span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span>
-      <span class="xmas-bulb"></span>
-    </div>
-    <div class="hero-snow-hill" aria-hidden="true"></div>
-    <div class="hero-content">
-      <div class="hero-text">
-        <span class="hero-tag" style="background: rgba(255,213,79,0.22); border: 1px solid rgba(255,213,79,0.7); color: #FFF8E1;">🎄 메리 크리스마스 · 전국 한식뷔페 지도</span>
-        <div class="hero-slogan">
-          <span class="line"><span class="big">오</span><span class="small">늘</span></span>
-          <span class="line"><span class="big">점</span><span class="small">심</span></span>
-          <span class="line"><span class="big">가</span><span class="small">성비로</span></span>
+  <!-- ===== 메인 배너 =====
+       배너 추가: <div class="hero-slide"> 블록을 하나 더 복사해 넣으면 번호·회전에 자동 반영됩니다. -->
+  <section class="hero" id="hero" aria-roledescription="carousel" aria-label="메인 배너">
+    <div class="hero-track" id="hero-track">
+
+      <div class="hero-slide slide-xmas">
+        <div class="hero-inner">
+          <div class="hero-scene"><img src="hansik_scene.webp" width="1792" height="1008" alt="연말 특식을 차린 한식이" fetchpriority="high" oncontextmenu="return false;"></div>
+          <div class="hero-text">
+            <span class="hero-tag">🎄 메리 크리스마스 · 전국 한식뷔페 지도</span>
+            <div class="hero-slogan">
+              <span class="line"><span class="big">오</span><span class="small">늘</span></span>
+              <span class="line"><span class="big">점</span><span class="small">심</span></span>
+              <span class="line"><span class="big">가</span><span class="small">성비로</span></span>
+            </div>
+            <p class="hero-desc">전국 한식뷔페를 지도 한 장에<br>추운 겨울에도 따뜻한 한 끼를 바로 찾아보세요</p>
+          </div>
         </div>
-        <p class="hero-desc">전국 한식뷔페를 지도 한 장에<br>추운 겨울에도 따뜻한 한 끼를 바로 찾아보세요</p>
       </div>
-      <img class="hero-mascot-bg" src="mascot_xmas.png" alt="연말 특식 한식이" oncontextmenu="return false;">
+
+      <div class="hero-slide slide-map">
+        <div class="xmas-lights" aria-hidden="true"><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span></div>
+        <div class="hero-inner">
+          <div class="hero-art"><svg viewBox="0 0 590 380" role="img" aria-label="가까운 한식뷔페가 깃발로 표시된 지도">
+            <defs><clipPath id="mapclip"><rect x="60" y="14" width="520" height="346" rx="26"/></clipPath></defs>
+            <rect x="60" y="22" width="520" height="346" rx="26" fill="#000" opacity=".22"/>
+            <g clip-path="url(#mapclip)"><rect x="60" y="14" width="520" height="346" fill="#F6F1E4"/>
+              <path d="M60 110C190 60 260 170 380 120S520 60 600 96V150C520 116 470 150 390 176S210 120 60 170z" fill="#A9D5EC"/>
+              <path d="M420 230h110a18 18 0 0 1 18 18v64a18 18 0 0 1-18 18H420a18 18 0 0 1-18-18v-64a18 18 0 0 1 18-18z" fill="#BFE0B0"/>
+              <path d="M96 30h84v44H96zM204 28h96v36h-96zM440 26h110v36H440zM330 196h58v52h-58zM232 196h72v60h-72zM330 276h58v60h-58z" fill="#E6DDC8"/>
+              <g fill="none" stroke="#fff" stroke-width="15"><path d="M60 88C190 40 270 100 420 80S560 40 600 52M316-10V380M60 262H600M190 0V120M190 160V380M395 170V380M430 0V110"/></g>
+              <path d="M316 262V112" fill="none" stroke="#D32F2F" stroke-width="6" stroke-dasharray="2 13" stroke-linecap="round"/>
+            </g>
+            <circle cx="316" cy="262" r="24" fill="#1E88E5" opacity=".22"/><circle cx="316" cy="262" r="10" fill="#1E88E5" stroke="#fff" stroke-width="4"/>
+            <g transform="translate(316 106) scale(1.35)"><ellipse cx="0" cy="1" rx="9" ry="3" fill="#000" opacity=".18"/><path d="M0 0V-52" stroke="#4E3B2A" stroke-width="4" stroke-linecap="round"/><path d="M2-52c12-7 22 6 38 0v25c-16 6-26-7-38 0z" fill="#D4A017"/><text x="21" y="-33" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">1</text></g><g transform="translate(464 120) scale(1.15)"><ellipse cx="0" cy="1" rx="9" ry="3" fill="#000" opacity=".18"/><path d="M0 0V-52" stroke="#4E3B2A" stroke-width="4" stroke-linecap="round"/><path d="M2-52c12-7 22 6 38 0v25c-16 6-26-7-38 0z" fill="#8E9297"/><text x="21" y="-33" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">2</text></g><g transform="translate(500 292) scale(1.15)"><ellipse cx="0" cy="1" rx="9" ry="3" fill="#000" opacity=".18"/><path d="M0 0V-52" stroke="#4E3B2A" stroke-width="4" stroke-linecap="round"/><path d="M2-52c12-7 22 6 38 0v25c-16 6-26-7-38 0z" fill="#B87333"/><text x="21" y="-33" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">3</text></g><g transform="translate(402 216) scale(0.95)"><ellipse cx="0" cy="1" rx="9" ry="3" fill="#000" opacity=".18"/><path d="M0 0V-52" stroke="#4E3B2A" stroke-width="4" stroke-linecap="round"/><path d="M2-52c12-7 22 6 38 0v25c-16 6-26-7-38 0z" fill="#5C5C5C"/><text x="21" y="-33" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">4</text></g>
+          </svg><img src="hansik_cut.webp" width="806" height="823" alt=""></div>
+          <div class="hero-text">
+            <span class="hero-tag">내 주변 검색</span>
+            <h2 class="hero-title">지금 가까운<br><em>한식뷔페</em>는 어디?</h2>
+            <p class="hero-desc">내 위치에서 가까운 식당을 지도에 바로 표시해요</p>
+            <button class="hero-btn" onclick="searchNearMe(document.querySelector('.filter-chips .chip'))">내 주변 찾기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-slide slide-owner">
+        <div class="xmas-lights" aria-hidden="true"><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span><span class="xmas-bulb"></span></div>
+        <div class="hero-inner">
+          <div class="hero-art"><svg viewBox="0 0 590 380" role="img" aria-label="인증 식당 뱃지가 달린 한식뷔페 가게">
+            <ellipse cx="318" cy="352" rx="250" ry="14" fill="#7488AE" opacity=".35"/>
+            <rect x="162" y="92" width="312" height="258" fill="#8A5A3B"/><path d="M162 92h312v58H162z" fill="#5B3823"/>
+            <path d="M140 92q20-34 52-26 30-22 62-4 34-18 66 0 34-20 66 2 34-14 60 4 34-6 50 24z" fill="#fff"/>
+            <rect x="196" y="98" width="244" height="44" rx="8" fill="#FFF3D6"/><text x="318" y="129" font-size="27" font-weight="900" fill="#8E1B1B" text-anchor="middle">우리 동네 한식뷔페</text>
+            <rect x="184" y="196" width="156" height="104" rx="6" fill="#FFD98A"/><path d="M184 240h156M262 196v104" stroke="#5B3823" stroke-width="6"/><rect x="184" y="196" width="156" height="104" rx="6" fill="none" stroke="#5B3823" stroke-width="7"/>
+            <rect x="366" y="196" width="84" height="154" fill="#5B3823"/><rect x="376" y="206" width="64" height="88" fill="#FFD98A"/><circle cx="376" cy="314" r="5" fill="#FFD54F"/>
+            <circle cx="408" cy="238" r="21" fill="none" stroke="#2E7D46" stroke-width="10"/><path d="M408 262l-11-7v14zM408 262l11-7v14z" fill="#D32F2F"/>
+            <path d="M150 150h42v34a21 21 0 0 1-42 0z" fill="#D32F2F"/><path d="M192 150h42v34a21 21 0 0 1-42 0z" fill="#FFF8EC"/><path d="M234 150h42v34a21 21 0 0 1-42 0z" fill="#D32F2F"/><path d="M276 150h42v34a21 21 0 0 1-42 0z" fill="#FFF8EC"/><path d="M318 150h42v34a21 21 0 0 1-42 0z" fill="#D32F2F"/><path d="M360 150h42v34a21 21 0 0 1-42 0z" fill="#FFF8EC"/><path d="M402 150h42v34a21 21 0 0 1-42 0z" fill="#D32F2F"/><path d="M444 150h42v34a21 21 0 0 1-42 0z" fill="#FFF8EC"/><path d="M150 150h336" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+            <g transform="translate(92 350)"><path d="M0-128L36-74H20L46-34H-46L-20-74H-36z" fill="#2E7D46"/><path d="M-9-34H9V0H-9z" fill="#5B3823"/><circle cy="-128" r="8" fill="#FFD54F"/><circle cx="-12" cy="-52" r="5" fill="#FFD54F"/><circle cx="14" cy="-62" r="5" fill="#EF5350"/><circle cx="2" cy="-90" r="5" fill="#EF5350"/></g>
+            <g transform="translate(502 232)"><path d="M0-56l14 10 17-2 6 16 16 7-3 17 9 15-13 12-2 17-17 3-11 13L0 45l-16 7-11-13-17-3-2-17-13-12 9-15-3-17 16-7 6-16 17 2z" fill="#2E7D46" stroke="#fff" stroke-width="5"/><path d="M-20-16l13 13L20-29" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><text y="24" font-size="16" font-weight="900" fill="#fff" text-anchor="middle">인증 식당</text></g>
+          </svg></div>
+          <div class="hero-text">
+            <span class="hero-tag">사장님 전용</span>
+            <h2 class="hero-title">한식뷔페<br><em>사장님</em>이세요?</h2>
+            <p class="hero-desc">가입은 무료, 사진을 등록하면 인증 식당 뱃지가 달려요</p>
+            <button class="hero-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth', block:'center'})">가입 안내 보기</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="hero-ctrl">
+      <button id="hero-prev" aria-label="이전 배너"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span class="hero-count" id="hero-count">1 / 3</span>
+      <button id="hero-play" aria-label="배너 자동 넘김 멈추기"></button>
+      <button id="hero-next" aria-label="다음 배너"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </section>
 
@@ -581,6 +609,92 @@
     if (btn) { btn.textContent = snowEnabled ? '❄ 눈 내리기 ON' : '❄ 눈 내리기 OFF'; btn.classList.toggle('off', !snowEnabled); }
     if (btnM) btnM.classList.toggle('off', !snowEnabled);
     if (typeof showToast === 'function') showToast(snowEnabled ? '눈 내리는 효과를 켰어요' : '눈 내리는 효과를 껐어요');
+  }
+
+
+  /* ===== 메인 배너 자동 회전 ===== */
+  (function () {
+    const INTERVAL = 5000, SPEED = 600;   // 머무는 시간 / 넘어가는 시간 (1000 = 1초)
+    const hero = document.getElementById('hero'), track = document.getElementById('hero-track');
+    const slides = [...track.children], n = slides.length;
+    const count = document.getElementById('hero-count'), play = document.getElementById('hero-play');
+    const ICON = { pause: '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>', play: '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>' };
+    // 마지막 → 첫 배너가 끊김 없이 이어지도록 양끝에 복제본을 둠
+    const copy = s => { const c = s.cloneNode(true); c.inert = true; c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); return c; };
+    track.append(copy(slides[0])); track.prepend(copy(slides[n - 1]));
+    let pos = 1, timer = null, moving = false, hover = false, visible = true;
+    let playing = n > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const real = () => (pos - 1 + n) % n;
+    function place(anim, dx = 0) { track.style.transition = anim ? `transform ${SPEED}ms cubic-bezier(.4,0,.2,1)` : 'none'; track.style.transform = `translateX(calc(${-pos * 100}% + ${dx}px))`; }
+    function sync() { slides.forEach((s, i) => { s.inert = i !== real(); }); count.textContent = `${real() + 1} / ${n}`; }
+    function settle() { moving = false; if (pos === 0) pos = n; else if (pos === n + 1) pos = 1; place(false); }
+    function go(d) { if (moving) return; moving = true; pos += d; place(true); sync(); setTimeout(settle, SPEED + 40); schedule(); }
+    function schedule() { clearTimeout(timer); if (playing && !hover && visible && !document.hidden) timer = setTimeout(() => go(1), INTERVAL); }
+    function icon() { play.innerHTML = playing ? ICON.pause : ICON.play; play.setAttribute('aria-label', playing ? '배너 자동 넘김 멈추기' : '배너 자동 넘김 시작'); }
+    document.getElementById('hero-prev').onclick = () => go(-1);
+    document.getElementById('hero-next').onclick = () => go(1);
+    play.onclick = () => { playing = !playing; icon(); schedule(); };
+    hero.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
+    hero.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; schedule(); } });
+    document.addEventListener('visibilitychange', schedule);
+    new IntersectionObserver(e => { visible = e[0].isIntersecting; schedule(); }).observe(hero);
+    // 손가락으로 밀어서 넘기기
+    let sx = null, sy = 0, dx = 0;
+    hero.addEventListener('touchstart', e => { if (moving) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; clearTimeout(timer); }, { passive: true });
+    hero.addEventListener('touchmove', e => { if (sx === null) return; dx = e.touches[0].clientX - sx; if (Math.abs(dx) > Math.abs(e.touches[0].clientY - sy)) place(false, dx); }, { passive: true });
+    const end = () => { if (sx === null) return; sx = null; if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1); else { place(true); schedule(); } };
+    hero.addEventListener('touchend', end); hero.addEventListener('touchcancel', end);
+    if (n < 2) document.querySelector('.hero-ctrl').style.display = 'none';
+    place(false); sync(); icon(); schedule();
+  })();
+
+  /* ===== 캐럴 BGM =====
+     저작권이 만료된 전통 캐럴을 브라우저가 직접 오르골 소리로 연주 (음원 파일 없음) */
+  const BGM = (function () {
+    const VOLUME = 0.22;
+    // [음, 박자] — 음은 MIDI 번호, 0은 쉼표
+    const SONGS = [
+      { bpm: 176, bar: 4, chords: 'C C C C F C D G C C C C F C G C',            // Jingle Bells (1857)
+        notes: [[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],
+                [76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]] },
+      { bpm: 96, bar: 3, chords: 'C C C C G G C C F F C C F F C C G G C C C G C C', // Silent Night (1818)
+        notes: [[79,1.5],[81,.5],[79,1],[76,3],[79,1.5],[81,.5],[79,1],[76,3],[86,2],[86,1],[83,3],[84,2],[84,1],[79,3],
+                [81,2],[81,1],[84,1.5],[83,.5],[81,1],[79,1.5],[81,.5],[79,1],[76,3],[81,2],[81,1],[84,1.5],[83,.5],[81,1],[79,1.5],[81,.5],[79,1],[76,3],
+                [86,2],[86,1],[89,1.5],[86,.5],[83,1],[84,3],[88,3],[84,1],[79,1],[76,1],[79,1.5],[77,.5],[74,1],[72,6]] }
+    ];
+    const CHORD = { C: [48,60,64,67], F: [53,60,65,69], G: [43,59,62,67], D: [50,60,62,66] };
+    let ctx = null, out = null, on = false, song = 0, timer = null;
+    const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+    function bell(m, t, len, vol) {
+      [[1, 1], [2, .28], [4, .1]].forEach(([k, a]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = hz(m) * k;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol * a, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + len / Math.sqrt(k));
+        o.connect(g); g.connect(out); o.start(t); o.stop(t + len + 0.05);
+      });
+    }
+    function playSong() {
+      if (!on) return;
+      const s = SONGS[song], b = 60 / s.bpm, t0 = ctx.currentTime + 0.15; let t = t0;
+      s.notes.forEach(([m, d]) => { if (m) bell(m, t, Math.max(1.1, d * b * 1.5), 0.5); t += d * b; });
+      s.chords.split(' ').forEach((c, i) => { const [r, ...u] = CHORD[c], x = t0 + i * s.bar * b; bell(r, x, 1.6, 0.3); for (let k = 1; k < s.bar; k++) bell(u[(k - 1) % 3], x + k * b, 1, 0.13); });
+      song = (song + 1) % SONGS.length;
+      // 탭이 숨겨져 연주가 멈춘 동안에는 다음 곡으로 넘어가지 않도록 오디오 시계로 확인
+      const endAt = t + 1.2; clearInterval(timer); timer = setInterval(() => { if (ctx.currentTime >= endAt) { clearInterval(timer); playSong(); } }, 250);
+    }
+    function start() {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+      ctx = new AC(); out = ctx.createGain(); out.gain.value = VOLUME; out.connect(ctx.destination); ctx.resume();
+      on = true; song = 0; playSong(); return true;
+    }
+    function stop() { on = false; clearInterval(timer); ctx?.close(); ctx = null; }
+    document.addEventListener('visibilitychange', () => { if (on && ctx) document.hidden ? ctx.suspend() : ctx.resume(); });
+    return { toggle() { if (on) { stop(); return false; } return start(); } };
+  })();
+  function toggleBgm() {
+    const on = BGM.toggle(), b = document.getElementById('bgm-toggle'), m = document.getElementById('bgm-toggle-m');
+    b.textContent = on ? '♪ 캐럴 ON' : '♪ 캐럴 OFF';
+    [b, m].forEach(x => { x.classList.toggle('off', !on); x.setAttribute('aria-pressed', on); });
+    showToast(on ? '캐럴을 틀었어요' : '캐럴을 껐어요');
   }
 
   let map, placesService, geocoder, markers = [], infowindows = [];
