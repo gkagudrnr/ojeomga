@@ -77,6 +77,8 @@
   .btn-pill svg { width: 18px; height: 18px; flex: none; }
   .btn-petal { background: #FFE3EC; color: #A3214F; }
   .btn-petal.off { background: var(--gray-50); color: var(--gray-500); }
+  .btn-petal[data-fx="snow"]:not(.off), .btn-petal[data-fx="mix"]:not(.off) { background: #E2ECFA; color: #28508C; }
+  .btn-petal[data-fx="rain"]:not(.off) { background: #DFE8F3; color: #2B4A73; }
   .btn-bgm { background: var(--black); color: #fff; }
   .btn-bgm.off { background: var(--red); color: #fff; }
   .btn-login { background: none; color: var(--black); border: none; padding: 0 14px; height: 44px; font-size: 16px; border-radius: 999px; font-weight: 700; white-space: nowrap; }
@@ -131,6 +133,14 @@
   .hero-btn { display: inline-flex; align-items: center; margin-top: 24px; border: none; border-radius: 999px; background: var(--sun); color: var(--black); font-size: 17px; font-weight: 800; height: 54px; padding: 0 28px; }
   .hero-btn:hover { background: #FFD3DF; }
 
+  /* 눈 올 때는 흰 눈이 보이도록 첫 배너 바탕을 조금 진하게 */
+  .hero[data-fx="snow"], .hero[data-fx="mix"] { --hero: #FAC9D8; --hero-deep: #F5B2C8; }
+  .hero[data-fx="snow"] .hero-scene::before, .hero[data-fx="mix"] .hero-scene::before { background: #FFE6EE; }
+  /* 눈·비가 올 때만 보이는 지역 날씨 */
+  .hero-weather { position: absolute; z-index: 5; right: 24px; top: 20px; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 13px 0 10px; border-radius: 999px; background: #fff; color: #28508C; font-size: 14px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; }
+  .hero-weather[hidden], #weather-source[hidden] { display: none; }
+  .hero-weather svg { width: 16px; height: 16px; flex: none; }
+  #weather-source { text-decoration: underline; text-underline-offset: 3px; }
   .hero-ctrl { position: absolute; z-index: 5; left: max(48px, calc(50% - 572px)); bottom: 52px; display: flex; align-items: center; background: rgba(26,23,20,0.82); border-radius: 999px; padding: 0 4px; color: #fff; }
   .hero-ctrl button { width: 40px; height: 40px; border: none; background: none; color: #fff; display: grid; place-items: center; border-radius: 50%; }
   .hero-ctrl button:focus-visible { outline-color: var(--sun); }
@@ -344,6 +354,8 @@
     .hero-desc { font-size: 16px; line-height: 1.5; }
     .hero-btn { margin-top: 12px; height: 46px; padding: 0 20px; font-size: 15px; }
     .hero-art { top: 14px; left: 50%; right: auto; transform: translateX(-46%); width: calc((var(--scene-h) - 22px) * 1.553); }
+    .hero-weather { right: 10px; top: 10px; height: 28px; font-size: 13px; padding: 0 10px 0 8px; gap: 4px; }
+    .hero-weather svg { width: 14px; height: 14px; }
     .hero-ctrl { left: auto; right: 14px; bottom: 44px; }
     .hero-ctrl button { width: 36px; height: 36px; }
 
@@ -519,6 +531,7 @@
       </div>
 
     </div>
+    <div class="hero-weather" id="hero-weather" role="status" hidden></div>
     <div class="hero-ctrl">
       <button id="hero-prev" aria-label="이전 배너"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
       <span class="hero-count" id="hero-count">1 / 3</span>
@@ -637,7 +650,7 @@
       <div class="footer-col"><p class="footer-col-title">서비스</p><p onclick="goSection('trending')">랭킹</p><p onclick="goSection('kakao-map')">지도 보기</p><p onclick="goSection('new-year-menu')">새해 메뉴</p></div>
       <div class="footer-col"><p class="footer-col-title">사장님</p><p onclick="goSection('cta')">무료 가입</p><p onclick="showToast('사진 등록은 준비 중이에요!')">사진 등록</p><p onclick="showToast('광고 문의는 준비 중이에요!')">광고 문의</p></div>
     </div>
-    <div class="footer-bottom"><span>© 2027 오점가</span><span>이용약관 · 개인정보처리방침</span></div>
+    <div class="footer-bottom"><span>© 2027 오점가</span><a id="weather-source" href="https://www.data.go.kr/data/15084084/openapi.do" target="_blank" rel="noopener" hidden>날씨 출처: 기상청 단기예보 조회서비스</a><span>이용약관 · 개인정보처리방침</span></div>
   </footer>
 
   <nav class="bottom-nav">
@@ -659,41 +672,115 @@
     document.querySelectorAll('[data-season]').forEach(e => { e.textContent = text; });
   })();
 
-  /* ===== 매화 꽃잎 (배너 안에서만 날림) ===== */
+  /* ===== 배너 효과: 평소 매화 꽃잎 / 눈 오면 눈 / 비 오면 비 =====
+     기상청 실황을 보고 자동으로 바뀜. 날씨를 못 받아오면 꽃잎 그대로.
+     미리보기: 주소 끝에 ?weather=snow 또는 ?weather=rain 을 붙이면 그 화면을 볼 수 있음 */
+  const FX = {
+    petal: { name: '꽃잎', on: '꽃잎을 날려요', off: '꽃잎을 멈췄어요', pc: 22, phone: 10 },
+    snow:  { name: '눈', on: '눈을 내려요', off: '눈을 멈췄어요', now: '눈 와요', pc: 85, phone: 40 },
+    rain:  { name: '비', on: '비를 내려요', off: '비를 멈췄어요', now: '비 와요', pc: 55, phone: 26 },
+    mix:   { name: '눈비', on: '눈비를 내려요', off: '눈비를 멈췄어요', now: '눈비 와요', pc: 70, phone: 34 }
+  };
+  const FX_ICON = {
+    petal: document.querySelector('#petal-toggle svg').outerHTML,
+    snow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.500v19M3.800 7.250l16.400 9.500M20.200 7.250l-16.400 9.500M9.500 4l2.500 2.300L14.500 4M9.500 20l2.500-2.300 2.500 2.300M3.600 11l3.300-.900-.900-3.300M20.400 13l-3.300.900.900 3.300M20.400 11l-3.300-.900.900-3.300M3.600 13l3.300.900-.900 3.300"/></svg>',
+    rain: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.500c3.600 4.700 6.600 8.300 6.600 12.200a6.600 6.600 0 0 1-13.200 0C5.400 10.800 8.400 7.200 12 2.500z"/></svg>'
+  };
+  FX_ICON.mix = FX_ICON.snow;
   const petalCanvas = document.getElementById('petal-canvas'), petalCtx = petalCanvas.getContext('2d');
   const PETAL_COLORS = ['#FFFFFF', '#FF9DB8', '#F0709A'];
-  let petalOn = true, petalSeen = true, petalFrame = 0, petals = [], petalW = 0, petalH = 0;
+  let fxKind = 'petal', petalOn = true, petalSeen = true, petalFrame = 0, petals = [], petalW = 0, petalH = 0, fxLast = 0;
   function resizePetals() {
     const k = Math.min(window.devicePixelRatio || 1, 2), w = petalCanvas.clientWidth, h = petalCanvas.clientHeight;
     petals.forEach(f => { f.x *= w / (petalW || w); f.y *= h / (petalH || h); });
     petalW = w; petalH = h; petalCanvas.width = w * k; petalCanvas.height = h * k; petalCtx.setTransform(k, 0, 0, k, 0, 0);
   }
   window.addEventListener('resize', resizePetals); resizePetals();
-  // 글씨를 가리지 않게 PC는 그림 쪽, 휴대폰은 위쪽 그림 칸에서만 날림
-  const petalArea = () => petalW < 840 ? { x: 0, h: petalH * 0.44 } : { x: petalW * 0.32, h: petalH };
-  const petalX = () => { const a = petalArea(); return a.x + Math.random() * (petalW - a.x); };
-  petals = Array.from({ length: window.innerWidth < 860 ? 10 : 22 }, (_, i) => ({ x: petalX(), y: Math.random() * petalArea().h, s: Math.random() * 5 + 6, vy: Math.random() * 0.5 + 0.35, a: Math.random() * 6.28, va: Math.random() * 0.02 - 0.01, t: Math.random() * 6.28, c: PETAL_COLORS[i % 3] }));
-  function drawPetals() {
+  // 글씨를 가리지 않게 휴대폰은 위쪽 그림 칸에서만, PC 꽃잎은 그림 쪽에서만 날림
+  const fxHeight = () => petalW < 840 ? petalH * 0.44 : petalH, fxLeft = k => k === 'petal' && petalW >= 840 ? petalW * 0.32 : 0;
+  const fxX = k => { const a = fxLeft(k); return a + Math.random() * (petalW - a); };
+  function newBit(k, i) {
+    const f = { k, x: fxX(k), y: Math.random() * fxHeight(), t: Math.random() * 6.28 }, r = Math.random();
+    if (k === 'petal') return Object.assign(f, { s: r * 5 + 6, vy: Math.random() * 0.5 + 0.35, a: Math.random() * 6.28, va: Math.random() * 0.02 - 0.01, c: PETAL_COLORS[i % 3] });
+    if (k === 'snow') return Object.assign(f, { s: (r * 3.4 + 2.2) * (petalW < 840 ? 0.8 : 1), vy: r * 0.6 + 0.55 });
+    return Object.assign(f, { s: r * 7 + 11, vy: r * 2 + 6, c: i % 2 ? 'rgba(84,118,184,0.62)' : 'rgba(255,255,255,0.8)' });
+  }
+  function fillFx() {
+    const n = FX[fxKind][window.innerWidth < 860 ? 'phone' : 'pc'];
+    petals = Array.from({ length: n }, (_, i) => newBit(fxKind === 'mix' ? (i % 3 ? 'snow' : 'rain') : fxKind, i));
+  }
+  fillFx();
+  function drawPetals(now) {
     petalFrame = 0; petalCtx.clearRect(0, 0, petalW, petalH);
     if (!petalOn) return;
-    const area = petalArea();
+    const dt = Math.min(3, Math.max(0.3, ((now || 0) - fxLast) / 16.7)) || 1, H = fxHeight(), textZone = petalW >= 840 ? petalW * 0.32 : 0; fxLast = now || 0;
     petals.forEach(f => {
-      petalCtx.save(); petalCtx.globalAlpha = Math.max(0, Math.min(1, (area.h - f.y) / 40)); petalCtx.translate(f.x, f.y); petalCtx.rotate(f.a); petalCtx.scale(1, 0.55 + 0.45 * Math.abs(Math.cos(f.t))); petalCtx.beginPath();
-      petalCtx.moveTo(0, f.s); petalCtx.bezierCurveTo(-f.s * 1.15, f.s * 0.2, -f.s * 0.8, -f.s, 0, -f.s * 0.72); petalCtx.bezierCurveTo(f.s * 0.8, -f.s, f.s * 1.15, f.s * 0.2, 0, f.s);
-      petalCtx.fillStyle = f.c; petalCtx.fill(); petalCtx.restore();
-      f.t += 0.018; f.a += f.va; f.y += f.vy; f.x += 0.25 + Math.sin(f.t) * 0.45;
-      if (f.y > area.h) { f.y = -12; f.x = petalX(); } if (f.x > petalW + 12) f.x = area.x;
+      petalCtx.save(); petalCtx.globalAlpha = Math.max(0, Math.min(1, (H - f.y) / 40)) * (f.x < textZone ? 0.45 : 1); petalCtx.translate(f.x, f.y); petalCtx.beginPath();
+      if (f.k === 'petal') {
+        petalCtx.rotate(f.a); petalCtx.scale(1, 0.55 + 0.45 * Math.abs(Math.cos(f.t)));
+        petalCtx.moveTo(0, f.s); petalCtx.bezierCurveTo(-f.s * 1.15, f.s * 0.2, -f.s * 0.8, -f.s, 0, -f.s * 0.72); petalCtx.bezierCurveTo(f.s * 0.8, -f.s, f.s * 1.15, f.s * 0.2, 0, f.s);
+        petalCtx.fillStyle = f.c; petalCtx.fill(); f.t += 0.018 * dt; f.a += f.va * dt; f.y += f.vy * dt; f.x += (0.25 + Math.sin(f.t) * 0.45) * dt;
+      } else if (f.k === 'snow') {
+        petalCtx.arc(0, 0, f.s, 0, 6.2832); petalCtx.fillStyle = '#fff'; petalCtx.fill(); petalCtx.lineWidth = 1; petalCtx.strokeStyle = 'rgba(150,70,110,0.34)'; petalCtx.stroke();
+        f.t += 0.012 * dt; f.y += f.vy * dt; f.x += Math.sin(f.t) * 0.35 * dt;
+      } else {
+        petalCtx.moveTo(0, 0); petalCtx.lineTo(f.s * 0.14, -f.s); petalCtx.lineWidth = 1.6; petalCtx.lineCap = 'round'; petalCtx.strokeStyle = f.c; petalCtx.stroke();
+        f.y += f.vy * dt; f.x -= f.vy * 0.14 * dt;
+      }
+      petalCtx.restore();
+      if (f.y > H) { f.y = -14; f.x = fxX(f.k) + (f.k === 'rain' ? 20 : 0); } if (f.x > petalW + 24) f.x = fxLeft(f.k);
     });
     if (petalSeen) petalFrame = requestAnimationFrame(drawPetals);   // 배너가 보일 때만 움직여 배터리를 아낌
   }
   function startPetals() { if (!petalFrame) petalFrame = requestAnimationFrame(drawPetals); }
   new IntersectionObserver(e => { petalSeen = e[0].isIntersecting; if (petalSeen && petalOn) startPetals(); }).observe(petalCanvas);
-  function togglePetal() {
-    petalOn = !petalOn; const a = document.getElementById('petal-toggle'), b = document.getElementById('petal-toggle-m');
-    a.querySelector('span').textContent = petalOn ? '꽃잎 ON' : '꽃잎 OFF';
-    [a, b].forEach(x => { x.classList.toggle('off', !petalOn); x.setAttribute('aria-pressed', petalOn); });
-    startPetals(); showToast(petalOn ? '꽃잎을 날려요' : '꽃잎을 멈췄어요');
+  function showFx() {
+    const a = document.getElementById('petal-toggle'), b = document.getElementById('petal-toggle-m'), n = FX[fxKind].name;
+    a.innerHTML = `${FX_ICON[fxKind]}<span>${n} ${petalOn ? 'ON' : 'OFF'}</span>`; b.innerHTML = FX_ICON[fxKind]; b.setAttribute('aria-label', `${n} 효과 켜고 끄기`);
+    [a, b].forEach(x => { x.dataset.fx = fxKind; x.classList.toggle('off', !petalOn); x.setAttribute('aria-pressed', petalOn); });
   }
+  function togglePetal() { petalOn = !petalOn; showFx(); startPetals(); showToast(petalOn ? FX[fxKind].on : FX[fxKind].off); }
+  function setFx(kind, place) {
+    const badge = document.getElementById('hero-weather'); badge.hidden = !FX[kind].now;
+    if (FX[kind].now) badge.innerHTML = `${FX_ICON[kind]}<span>${esc(place || '')} ${FX[kind].now}</span>`;
+    document.getElementById('hero').dataset.fx = kind;
+    if (kind === fxKind) return;
+    fxKind = kind; showFx(); fillFx(); startPetals();
+  }
+
+  /* ===== 기상청 날씨 =====
+     인증키는 이 파일에 두지 않고 Cloudflare의 ojeomga-weather 가 대신 받아옴.
+     내 위치는 5km 격자 번호로만 바꿔 보냄 */
+  const Weather = (function () {
+    const API = 'https://ojeomga-weather.gkagudrnr.workers.dev/weather', KEEP = 10 * 60 * 1000;
+    const KIND = { 1: 'rain', 5: 'rain', 2: 'mix', 6: 'mix', 3: 'snow', 7: 'snow' };   // 기상청 강수형태(PTY)
+    const cache = new Map(), preview = new URLSearchParams(location.search).get('weather');
+    let turn = 0, last = null, restUntil = 0;
+    // 위도·경도 → 기상청 격자 번호
+    function grid(lat, lng) {
+      const R = Math.PI / 180, re = 6371.00877 / 5, s1 = 30 * R, s2 = 60 * R, tan = v => Math.tan(Math.PI / 4 + v / 2);
+      const sn = Math.log(Math.cos(s1) / Math.cos(s2)) / Math.log(tan(s2) / tan(s1)), sf = Math.pow(tan(s1), sn) * Math.cos(s1) / sn;
+      const ro = re * sf / Math.pow(tan(38 * R), sn), ra = re * sf / Math.pow(tan(lat * R), sn), th = (lng - 126) * R * sn;
+      return { nx: Math.floor(ra * Math.sin(th) + 43.5), ny: Math.floor(ro - ra * Math.cos(th) + 136.5) };
+    }
+    async function at(lat, lng, place) {
+      if (preview && FX[preview]) { setFx(preview, '미리보기'); return; }
+      lat = +lat; lng = +lng; if (!isFinite(lat) || !isFinite(lng)) return;
+      last = [lat, lng, place]; const mine = ++turn, { nx, ny } = grid(lat, lng), key = nx + ',' + ny, hit = cache.get(key);
+      if (hit && Date.now() - hit.time < KEEP) { setFx(hit.kind, place); return; }
+      let kind = 'petal';
+      if (Date.now() > restUntil) {
+        try {
+          const res = await fetch(`${API}?nx=${nx}&ny=${ny}`); if (!res.ok) throw 0;
+          const d = await res.json(); if (!d.ok) throw 0;
+          kind = KIND[d.pty] || 'petal'; cache.set(key, { kind, time: Date.now() }); document.getElementById('weather-source').hidden = false;
+        } catch (e) { restUntil = Date.now() + KEEP; }   // 연결이 안 되면 10분 쉬었다 다시 물어봄
+      }
+      if (mine === turn) setFx(kind, place);
+    }
+    setInterval(() => { if (last && !document.hidden) at(...last); }, KEEP);
+    return { at, grid };
+  })();
 
 
   /* ===== 메인 배너 자동 회전 ===== */
@@ -884,7 +971,7 @@
         findClosed(all.slice(0,15)).then(hit => { if (hit && seq === searchSeq) searchByLocation(lat, lng); });
         geocoder?.coord2RegionCode(lng, lat, (r, st) => {
           const lbl = (st === kakao.maps.services.Status.OK && r?.[0]) ? (r[0].region_3depth_name || r[0].region_2depth_name || '내 주변') : '내 주변';
-          userRegionLabel = lbl; loadTrendingPlaces(lbl); loadHotPlaces(lbl);
+          userRegionLabel = lbl; loadTrendingPlaces(lbl); loadHotPlaces(lbl); Weather.at(lat, lng, lbl);
         });
     });
   }
@@ -955,6 +1042,7 @@
       all.slice(0,45).forEach((p,i) => { displayMarker(p,i); b.extend(new kakao.maps.LatLng(p.y, p.x)); });
       map.setBounds(b); info.textContent = `"${clean}" ${CATEGORY_LABELS[currentCategory]} ${Math.min(all.length,45)}곳을 찾았어요. (${new Date().toLocaleDateString('ko-KR', {month:'long', day:'numeric'})} 카카오맵 기준)`; info.classList.add('success');
       loadTrendingPlaces(kw); loadHotPlaces(kw);
+      Weather.at(all[0].y, all[0].x, (all[0].address_name || clean).split(' ').slice(0, 2).join(' '));
       findClosed(all.slice(0,45)).then(hit => { if (hit && seq === searchSeq) searchKeyword(kw); });
     });
   }
